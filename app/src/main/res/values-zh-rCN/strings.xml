@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="main_screen_title">每日新闻</string>
+
+    <string name="tab_title_news">新闻</string>
+    <string name="tab_title_mine">我的</string>
+
+    <string name="action_search">搜索</string>
+    <string name="desc_search">搜索</string>
+
+    <string name="favorite">收藏</string>
+    <string name="detail">详情</string>
+</resources>

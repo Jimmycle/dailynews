@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="main_screen_title">Daily News</string>
+
+    <string name="tab_title_news">News</string>
+    <string name="tab_title_mine">Mine</string>
+
+    <string name="action_search">Search</string>
+    <string name="desc_search">Search</string>
+
+    <string name="favorite">Favorite</string>
+    <string name="detail">Detail</string>
+</resources>
