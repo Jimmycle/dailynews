@@ -11,27 +11,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
+import com.hao.dailynews.R
 
-// ui/mine/MineScreen.kt
 @Composable
-fun MineScreen(
-    onBack: () -> Unit = {}
-) {
+fun MineScreen() {
     Column(modifier = Modifier.fillMaxSize()) {
-        // 模拟设置项
-//        SettingItem(icon = Icons.Default.FontDownload, title = "字体大小") {
-//            // 调整字体逻辑
-//        }
-//        SettingItem(icon = Icons.Default.InvertColors, title = "夜间模式") {
-//            // 切换主题
-//        }
-//        SettingItem(icon = Icons.Default.Palette, title = "更换主题色") {
-//            // 换肤功能
-//        }
-//        SettingItem(icon = Icons.Default.Info, title = "关于") {
-//            // 关于页面
-//        }
+        SettingItem(
+            icon = ImageVector.vectorResource(R.drawable.outline_image_not_supported_24),
+            title = "字体大小"
+        ) {
+            // 调整字体逻辑
+        }
     }
 }
 
@@ -39,7 +31,7 @@ fun MineScreen(
 private fun SettingItem(
     icon: ImageVector,
     title: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     ListItem(
         headlineContent = { Text(title) },

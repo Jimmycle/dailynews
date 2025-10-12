@@ -1,10 +1,10 @@
-package com.hao.dailynews.data.entity
+package com.hao.dailynews.domain.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "news")
-data class News(
+data class NewsEntity(
     @PrimaryKey val url: String,
     val title: String,
     val description: String?,

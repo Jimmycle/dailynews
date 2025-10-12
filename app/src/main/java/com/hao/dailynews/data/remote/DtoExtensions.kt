@@ -1,12 +1,12 @@
 package com.hao.dailynews.data.remote
 
-import com.hao.dailynews.data.entity.News
+import com.hao.dailynews.domain.model.NewsEntity
 
 /**
- * 转换扩展函数：DTO → Entity
+ *  convert DTO → Entity
  */
-fun ArticleDto.toEntity(): News {
-    return News(
+fun ArticleDto.toEntity(): NewsEntity {
+    return NewsEntity(
         url = url,
         title = title,
         description = description,

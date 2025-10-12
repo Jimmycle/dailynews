@@ -4,7 +4,14 @@ import android.content.Context
 import androidx.room.Room
 import com.hao.dailynews.BuildConfig
 import com.hao.dailynews.data.local.AppDatabase
+import com.hao.dailynews.data.local.NewsDao
 import com.hao.dailynews.data.remote.NewsApi
+import com.hao.dailynews.domain.repository.NewsRepository
+import com.hao.dailynews.domain.repository.NewsRepositoryImpl
+import com.hao.dailynews.domain.usecase.BookmarkNewUseCase
+import com.hao.dailynews.domain.usecase.GetNewsByUrlUseCase
+import com.hao.dailynews.domain.usecase.GetNewsUseCase
+import com.hao.dailynews.domain.usecase.RefreshNewsUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -21,8 +28,9 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object AppModule {
     /**
-     * Hilt 配置
+     * Hilt config
      */
+
     @Provides
     @Singleton
     fun provideOkHttpClient(): OkHttpClient {
@@ -35,8 +43,8 @@ object AppModule {
                 val request = original.newBuilder().url(url).build()
                 chain.proceed(request)
             }
-            .connectTimeout(15, TimeUnit.SECONDS)
-            .readTimeout(15, TimeUnit.SECONDS)
+            .connectTimeout(5, TimeUnit.SECONDS)
+            .readTimeout(5, TimeUnit.SECONDS)
         if (BuildConfig.DEBUG) {
             val logging = HttpLoggingInterceptor().apply {
                 level = HttpLoggingInterceptor.Level.BODY
@@ -48,7 +56,7 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideNewsService(client: OkHttpClient): NewsApi {
+    fun provideNewsApi(client: OkHttpClient): NewsApi {
         return Retrofit.Builder()
             .baseUrl("https://newsapi.org/v2/")
             .client(client)
@@ -68,4 +76,27 @@ object AppModule {
     @Provides
     @Singleton
     fun provideNewsDao(db: AppDatabase) = db.newsDao()
+
+
+    @Provides
+    @Singleton
+    fun provideNewsRepository(newsApi: NewsApi, newsDao: NewsDao): NewsRepository {
+        return NewsRepositoryImpl(newsApi, newsDao)
+    }
+    @Provides
+    @Singleton
+    fun provideGetNewsUseCase(repository: NewsRepository) = GetNewsUseCase(repository)
+
+    @Provides
+    @Singleton
+    fun provideRefreshNewsUseCase(repository: NewsRepository) = RefreshNewsUseCase(repository)
+
+    @Provides
+    @Singleton
+    fun provideBookmarkNewUseCase(repository: NewsRepository) = BookmarkNewUseCase(repository)
+
+    @Provides
+    @Singleton
+    fun provideGetNewsByUrlUseCase(repository: NewsRepository) = GetNewsByUrlUseCase(repository)
+
 }
